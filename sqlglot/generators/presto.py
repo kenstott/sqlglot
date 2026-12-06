@@ -30,7 +30,7 @@ from sqlglot.dialects.dialect import (
 )
 from sqlglot.dialects.hive import Hive
 from sqlglot.generator import unsupported_args
-from sqlglot.helper import is_float
+from sqlglot.helper import is_float, mypyc_attr
 from sqlglot.optimizer.scope import find_all_in_scope
 from sqlglot.transforms import unqualify_columns
 
@@ -264,6 +264,7 @@ def amend_exploded_column_table(expression: exp.Expr) -> exp.Expr:
     return expression
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class PrestoGenerator(generator.Generator):
     DAYOFWEEK_ZERO_BASED = True
     SELECT_KINDS = ()

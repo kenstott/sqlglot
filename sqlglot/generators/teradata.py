@@ -12,6 +12,7 @@ from sqlglot.dialects.dialect import (
     strposition_sql,
     to_number_with_nls_param,
 )
+from sqlglot.helper import mypyc_attr
 from sqlglot.parsers.teradata import is_window_aggregate
 from collections import defaultdict
 
@@ -39,6 +40,7 @@ def _date_add_sql(
     return func
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class TeradataGenerator(generator.Generator):
     DAYOFWEEK_NAME = "DAYOFWEEK"
     SELECT_KINDS = ()

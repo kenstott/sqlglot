@@ -17,7 +17,7 @@ from sqlglot.dialects.dialect import (
     date_trunc_to_time,
     map_date_part,
 )
-from sqlglot.helper import is_int, seq_get
+from sqlglot.helper import is_int, mypyc_attr, seq_get
 from sqlglot.tokens import TokenType
 from sqlglot.trie import new_trie
 
@@ -353,6 +353,7 @@ def _show_parser(*args: t.Any, **kwargs: t.Any) -> t.Callable[[SnowflakeParser],
     return _parse
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class SnowflakeParser(parser.Parser):
     IDENTIFY_PIVOT_STRINGS = True
     TYPED_LAMBDA_ARGS = True

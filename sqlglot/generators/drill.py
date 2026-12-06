@@ -10,6 +10,7 @@ from sqlglot.dialects.dialect import (
     timestrtotime_sql,
 )
 from sqlglot.generators.mysql import date_add_sql
+from sqlglot.helper import mypyc_attr
 from sqlglot.transforms import preprocess, move_schema_columns_to_partitioned_by
 from sqlglot.generator import unsupported_args
 
@@ -24,6 +25,7 @@ def _str_to_date(self: DrillGenerator, expression: exp.StrToDate) -> str:
     return self.func("TO_DATE", this, time_format)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DrillGenerator(generator.Generator):
     BYTE_STRING_FUNCTION = "UNHEX"
     SELECT_KINDS = ()

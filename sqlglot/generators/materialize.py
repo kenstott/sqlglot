@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from sqlglot import exp
 from sqlglot.generator import Generator
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.generators.postgres import PostgresGenerator
 
 from sqlglot.transforms import (
@@ -12,6 +12,7 @@ from sqlglot.transforms import (
 )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class MaterializeGenerator(PostgresGenerator):
     SUPPORTS_CREATE_TABLE_LIKE = False
     SUPPORTS_BETWEEN_FLAGS = False

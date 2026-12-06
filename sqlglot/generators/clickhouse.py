@@ -24,7 +24,7 @@ from sqlglot.dialects.dialect import (
     sha2_digest_sql,
 )
 from sqlglot.generator import unsupported_args
-from sqlglot.helper import is_int
+from sqlglot.helper import is_int, mypyc_attr
 from sqlglot.optimizer.simplify import simplify_parens
 from collections import defaultdict
 
@@ -179,6 +179,7 @@ def _json_cast_sql(self: ClickHouseGenerator, expression: exp.JSONCast) -> str:
     return f"{this}.:{to_sql}"
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class ClickHouseGenerator(generator.Generator):
     BYTE_STRING_FUNCTION = "unhex"
     SELECT_KINDS = ()

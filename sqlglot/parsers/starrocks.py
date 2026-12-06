@@ -7,7 +7,7 @@ from sqlglot.dialects.dialect import (
     build_like,
     build_timestamp_trunc,
 )
-from sqlglot.helper import is_int, seq_get
+from sqlglot.helper import is_int, mypyc_attr, seq_get
 from sqlglot.parsers.mysql import MySQLParser
 from sqlglot.tokens import TokenType
 
@@ -44,6 +44,7 @@ def _build_time_slice(args: list[exp.Expr]) -> exp.TimeSlice | None:
     return time_slice
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class StarRocksParser(MySQLParser):
     IDENTIFY_PIVOT_STRINGS = True
     PIVOT_COLUMN_NAMING = "agg_name_if_multiple"

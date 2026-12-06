@@ -8,7 +8,7 @@ from sqlglot.dialects.dialect import (
     build_timetostr_or_tochar,
     build_formatted_trunc,
 )
-from sqlglot.helper import ensure_list, seq_get
+from sqlglot.helper import ensure_list, mypyc_attr, seq_get
 from sqlglot.parser import IsPredicatePrecedence, OPTIONS_TYPE, build_coalesce
 from sqlglot.tokens import TokenType
 
@@ -33,6 +33,7 @@ def _build_to_timestamp(args: list, dialect: Dialect) -> exp.StrToTime | exp.Ano
     return _build_str_to_time(exp.StrToTime)(args, dialect)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class OracleParser(parser.Parser):
     MATCH_RECOGNIZE_APPLIES_TO_JOINS = True
     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.LOW

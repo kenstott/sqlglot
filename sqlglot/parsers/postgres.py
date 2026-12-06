@@ -14,7 +14,7 @@ from sqlglot.dialects.dialect import (
     build_like,
     build_timestamp_trunc,
 )
-from sqlglot.helper import is_int, seq_get
+from sqlglot.helper import is_int, mypyc_attr, seq_get
 from sqlglot.parser import IsPredicatePrecedence, binary_range_parser
 from sqlglot.tokens import TokenType
 
@@ -111,6 +111,7 @@ def _build_levenshtein_less_equal(args: list) -> exp.Levenshtein:
     )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class PostgresParser(parser.Parser):
     SUPPORTS_TABLE_QUERY = True
 

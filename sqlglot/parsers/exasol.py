@@ -9,7 +9,7 @@ from sqlglot.dialects.dialect import (
     build_timetostr_or_tochar,
     build_formatted_trunc,
 )
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.tokens import TokenType
 
 DATE_UNITS = {"DAY", "WEEK", "MONTH", "YEAR", "HOUR", "MINUTE", "SECOND"}
@@ -27,6 +27,7 @@ def _build_nullifzero(args: list) -> exp.If:
     return exp.If(this=cond, true=exp.Null(), false=exp.maybe_copy(seq_get(args, 0)))
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class ExasolParser(parser.Parser):
     STRING_AGG_DEFAULT_SEPARATOR = ""
 

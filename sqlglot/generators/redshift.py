@@ -16,9 +16,10 @@ from sqlglot.dialects.dialect import (
 )
 from sqlglot.generator import Generator
 from sqlglot.generators.postgres import PostgresGenerator
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class RedshiftGenerator(PostgresGenerator):
     DATE_PART_WITH_EXPRESSION = "PGDATE_PART"
     LOCKING_READS_SUPPORTED = False

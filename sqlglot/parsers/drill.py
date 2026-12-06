@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from sqlglot import exp, parser
 from sqlglot.dialects.dialect import build_formatted_time
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.parser import IsPredicatePrecedence
 from sqlglot.tokens import TokenType
 
@@ -13,6 +13,7 @@ def _build_ilike(args: list) -> exp.Expr:
     return exp.Escape(this=ilike, expression=escape) if escape else ilike
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DrillParser(parser.Parser):
     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.COMPARISON
 

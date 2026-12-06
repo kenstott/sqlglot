@@ -12,7 +12,7 @@ from sqlglot.dialects.dialect import (
     build_replace_with_optional_replacement,
     date_trunc_to_time,
 )
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.time import format_time
 from sqlglot.tokens import TokenType
 
@@ -97,6 +97,7 @@ def _build_to_char(args: list, dialect: Dialect) -> exp.TimeToStr:
     return build_formatted_time(exp.TimeToStr, "teradata")(args, dialect)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class PrestoParser(parser.Parser):
     SUPPORTS_TABLE_QUERY = True
 

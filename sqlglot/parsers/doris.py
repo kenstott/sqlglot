@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from sqlglot import exp, parser
 from sqlglot.dialects.dialect import build_array_lambda_func, build_date_delta_with_interval
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.parsers.mysql import MySQLParser
 from sqlglot.tokens import TokenType
 
@@ -37,6 +37,7 @@ def _build_named_struct(args: list[exp.Expr]) -> exp.Struct | exp.Anonymous:
     )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DorisParser(MySQLParser):
     UNARY_PARSERS = {
         **MySQLParser.UNARY_PARSERS,

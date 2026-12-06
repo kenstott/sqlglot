@@ -7,6 +7,7 @@ from sqlglot.dialects.dialect import (
     timestamptrunc_sql,
 )
 from sqlglot.generators.spark import SparkGenerator
+from sqlglot.helper import mypyc_attr
 
 
 TIMESTAMP_TYPES = {
@@ -19,6 +20,7 @@ TIMESTAMP_TYPES = {
 }
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DatabricksGenerator(SparkGenerator):
     TABLESAMPLE_SEED_KEYWORD = "REPEATABLE"
     COPY_PARAMS_ARE_WRAPPED = False

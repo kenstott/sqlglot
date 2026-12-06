@@ -8,7 +8,7 @@ from sqlglot.dialects.dialect import (
     build_formatted_time,
     pivot_column_names,
 )
-from sqlglot.helper import ensure_list, seq_get
+from sqlglot.helper import ensure_list, mypyc_attr, seq_get
 from sqlglot.parsers.hive import HiveParser
 from sqlglot.parser import IsPredicatePrecedence, build_array_sort_nulls_last, build_trim
 from sqlglot.tokens import TokenType
@@ -31,6 +31,7 @@ def build_int_div(args: list) -> exp.IntDiv | exp.Paren:
     return exp.Paren(this=exp.IntDiv(this=this, expression=expression))
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class Spark2Parser(HiveParser):
     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.LOW
     COMPARISON_OPERATORS = {**HiveParser.EQUALITY, **HiveParser.COMPARISON}

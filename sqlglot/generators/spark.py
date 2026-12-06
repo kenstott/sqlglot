@@ -11,7 +11,7 @@ from sqlglot.dialects.dialect import (
     groupconcat_sql,
 )
 from sqlglot.generators.spark2 import Spark2Generator, temporary_storage_provider
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.transforms import (
     ctas_with_tmp_tables_to_create_tmp_view,
     remove_unique_constraints,
@@ -53,6 +53,7 @@ def _dateadd_sql(self: SparkGenerator, expression: exp.TsOrDsAdd | exp.Timestamp
     return this
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class SparkGenerator(Spark2Generator):
     SUPPORTS_TO_NUMBER = True
     PAD_FILL_PATTERN_IS_REQUIRED = False

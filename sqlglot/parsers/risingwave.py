@@ -2,10 +2,12 @@ from __future__ import annotations
 
 
 from sqlglot import exp
+from sqlglot.helper import mypyc_attr
 from sqlglot.parsers.postgres import PostgresParser
 from sqlglot.tokens import TokenType
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class RisingWaveParser(PostgresParser):
     WRAPPED_TRANSFORM_COLUMN_CONSTRAINT = False
 

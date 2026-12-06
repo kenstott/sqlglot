@@ -18,7 +18,7 @@ from sqlglot.dialects.dialect import (
     trim_sql,
     unit_to_var,
 )
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.optimizer.scope import find_in_scope
 from sqlglot.parsers.tsql import OPTIONS_THAT_REQUIRE_EQUAL
 from sqlglot.time import format_time
@@ -141,6 +141,7 @@ def _timestrtotime_sql(self: TSQLGenerator, expression: exp.TimeStrToTime):
     return sql
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class TSQLGenerator(generator.Generator):
     SELECT_KINDS = ()
     TRY_SUPPORTED = False

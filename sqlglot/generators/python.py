@@ -4,7 +4,7 @@ import itertools
 
 from sqlglot import exp, generator
 from sqlglot.dialects.dialect import inline_array_sql
-from sqlglot.helper import subclasses
+from sqlglot.helper import mypyc_attr, subclasses
 
 
 def _ordered_py(self, expression):
@@ -99,6 +99,7 @@ def _distinct_sql(self, e: exp.Distinct) -> str:
     return f"set(ZIPNOTNULL({this}))"
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class PythonGenerator(generator.Generator):
     TRANSFORMS = {
         **{klass: _rename for klass in subclasses(exp.__name__, exp.Binary)},

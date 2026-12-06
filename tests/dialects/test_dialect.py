@@ -12,16 +12,14 @@ from sqlglot import (
     exp,
     parse_one,
 )
-from sqlglot.dialects import BigQuery, DuckDB, Hive, Snowflake, Spark2
+from sqlglot.dialects import BigQuery, DuckDB, Hive, Postgres, Snowflake, Spark2
 from sqlglot.dialects.duckdb import WS_CONTROL_CHARS_TO_DUCK
 from sqlglot.generator import logger as generator_logger
+from sqlglot.generators.postgres import PostgresGenerator
 from sqlglot.parser import logger as parser_logger
+from sqlglot.parsers.postgres import PostgresParser
 from sqlglot.parsers.snowflake import SnowflakeParser
-from tests.helpers import is_compiled
 from collections.abc import Iterable
-import sqlglot.parsers.base as _base_module
-
-_PARSER_IS_COMPILED = is_compiled(_base_module)
 
 
 class Validator(unittest.TestCase):
@@ -6150,7 +6148,6 @@ FROM subquery2""",
             "SELECT ROW_NUMBER() OVER (PARTITION BY event_time + CAST(INTERVAL '00:00:01' AS INTERVAL)) AS foo FROM t",
         )
 
-    @unittest.skipIf(_PARSER_IS_COMPILED, "mypyc compiled parsers cannot be subclassed")
     def test_patch_dialect_parser(self):
         class CustomSnowflakeParser(SnowflakeParser):
             FUNCTIONS = {
@@ -6170,7 +6167,6 @@ FROM subquery2""",
         finally:
             Snowflake.parser_class = original
 
-    @unittest.skipIf(_PARSER_IS_COMPILED, "mypyc compiled parsers cannot be subclassed")
     def test_custom_dialect(self):
         class MyDialect(Dialect):
             class Parser(SnowflakeParser):
@@ -6185,6 +6181,29 @@ FROM subquery2""",
         result = parse_one("SELECT DOUBLE_IT(5)", dialect=MyDialect)
         self.assertIsInstance(result.expressions[0], exp.Mul)
         self.assertEqual(result.sql(), "SELECT 2 * 5")
+
+    def test_interpreted_parser_and_generator_subclasses(self):
+        class CustomParser(PostgresParser):
+            FUNCTIONS = {
+                **PostgresParser.FUNCTIONS,
+                "DOUBLE_IT": lambda args: exp.Mul(this=exp.Literal.number(2), expression=args[0]),
+            }
+
+        class CustomGenerator(PostgresGenerator):
+            def anonymous_sql(self, expression: exp.Anonymous) -> str:
+                return "MY_" + super().anonymous_sql(expression)
+
+        class CustomPostgres(Postgres):
+            Parser = CustomParser
+            Generator = CustomGenerator
+
+        sql = "SELECT a, b FROM t AS x JOIN u ON x.id = u.id WHERE b > 1 ORDER BY a LIMIT 10"
+        self.assertEqual(parse_one(sql, dialect=CustomPostgres).sql(CustomPostgres), sql)
+
+        expression = parse_one("SELECT DOUBLE_IT(5), FOO(x)", dialect=CustomPostgres)
+        self.assertIsInstance(expression.selects[0], exp.Mul)
+        self.assertEqual(expression.sql(CustomPostgres), "SELECT 2 * 5, MY_FOO(x)")
+        self.assertEqual(expression.sql("postgres"), "SELECT 2 * 5, FOO(x)")
 
     def test_custom_extract_date_parts(self):
         class CustomDuckDB(DuckDB):

@@ -3,8 +3,10 @@ from __future__ import annotations
 
 from sqlglot import exp, generator
 from sqlglot.dialects.dialect import mod_func_sql
+from sqlglot.helper import mypyc_attr
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DruidGenerator(generator.Generator):
     SELECT_KINDS = ()
     TRY_SUPPORTED = False

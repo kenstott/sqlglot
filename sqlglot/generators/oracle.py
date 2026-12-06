@@ -12,6 +12,7 @@ from sqlglot.dialects.dialect import (
     strposition_sql,
     trim_sql,
 )
+from sqlglot.helper import mypyc_attr
 
 
 def _trim_sql(self: OracleGenerator, expression: exp.Trim) -> str:
@@ -23,6 +24,7 @@ def _trim_sql(self: OracleGenerator, expression: exp.Trim) -> str:
     return trim_sql(self, expression)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class OracleGenerator(generator.Generator):
     SELECT_KINDS = ()
     TRY_SUPPORTED = False

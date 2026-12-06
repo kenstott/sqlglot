@@ -41,7 +41,7 @@ from sqlglot.dialects.dialect import (
     WEEK_START_DAY_TO_DOW,
 )
 from sqlglot.generator import unsupported_args
-from sqlglot.helper import decode_unicode_escapes, find_new_name, is_date_unit, seq_get
+from sqlglot.helper import decode_unicode_escapes, find_new_name, is_date_unit, mypyc_attr, seq_get
 from sqlglot.optimizer.scope import find_all_in_scope
 from builtins import type as Type
 
@@ -1634,6 +1634,7 @@ def _unqualify_pivot_columns(expression: exp.Expr) -> exp.Expr:
     return expression
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DuckDBGenerator(generator.Generator):
     DAYOFWEEK_NAME = "DAYOFWEEK"
     DAYOFWEEK_ZERO_BASED = True

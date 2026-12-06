@@ -10,8 +10,10 @@ from sqlglot.dialects.dialect import (
 )
 from sqlglot.generator import unsupported_args
 from sqlglot.generators.presto import PrestoGenerator, amend_exploded_column_table
+from sqlglot.helper import mypyc_attr
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class TrinoGenerator(PrestoGenerator):
     SUPPORTS_EXECUTE_IMMEDIATE = True
     SUPPORTS_TEMPORAL_PRECISION = True

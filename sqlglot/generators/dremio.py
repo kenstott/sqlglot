@@ -8,6 +8,7 @@ from sqlglot.dialects.dialect import (
     rename_func,
     no_trycast_sql,
 )
+from sqlglot.helper import mypyc_attr
 
 DATE_DELTA = t.Union[exp.DateAdd, exp.DateSub]
 
@@ -29,6 +30,7 @@ def _date_delta_sql(name: str) -> t.Callable[[DremioGenerator, DATE_DELTA], str]
     return _delta_sql
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DremioGenerator(generator.Generator):
     SELECT_KINDS = ()
     TRY_SUPPORTED = False

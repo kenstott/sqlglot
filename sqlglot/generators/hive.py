@@ -32,6 +32,7 @@ from sqlglot.dialects.dialect import (
     sequence_sql,
     property_sql,
 )
+from sqlglot.helper import mypyc_attr
 from sqlglot.transforms import (
     remove_unique_constraints,
     ctas_with_tmp_tables_to_create_tmp_view,
@@ -223,6 +224,7 @@ def _to_date_sql(self: HiveGenerator, expression: exp.TsOrDsToDate) -> str:
     return self.func("TO_DATE", expression.this)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class HiveGenerator(generator.Generator):
     DAYOFWEEK_NAME = "DAYOFWEEK"
     BYTE_STRING_FUNCTION = "UNHEX"

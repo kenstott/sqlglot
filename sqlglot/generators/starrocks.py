@@ -15,6 +15,7 @@ from sqlglot.dialects.dialect import (
 )
 from sqlglot.generator import Generator
 from sqlglot.generators.mysql import MySQLGenerator
+from sqlglot.helper import mypyc_attr
 
 
 def _eliminate_between_in_delete(expression: exp.Expr) -> exp.Expr:
@@ -55,6 +56,7 @@ def st_distance_sphere(self, expression: exp.StDistance) -> str:
     return self.func("ST_Distance_Sphere", point1_x, point1_y, point2_x, point2_y)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class StarRocksGenerator(MySQLGenerator):
     EXCEPT_INTERSECT_SUPPORT_ALL_CLAUSE = False
     JSON_TYPE_REQUIRED_FOR_EXTRACTION = False

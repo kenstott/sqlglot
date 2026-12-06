@@ -4,7 +4,7 @@ import typing as t
 
 from sqlglot import exp, parser
 from sqlglot.dialects.dialect import build_formatted_trunc
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.tokens import TokenType
 from sqlglot.trie import new_trie
 
@@ -29,6 +29,7 @@ def is_window_aggregate(window: exp.Window) -> bool:
     )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class TeradataParser(parser.Parser):
     TABLESAMPLE_CSV = True
     VALUES_FOLLOWED_BY_PAREN = False

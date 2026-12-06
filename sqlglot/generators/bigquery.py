@@ -32,7 +32,7 @@ from sqlglot.dialects.dialect import (
 )
 from sqlglot.errors import ErrorLevel
 from sqlglot.generator import unsupported_args
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.optimizer.scope import find_in_scope
 from sqlglot.typing import TIMESTAMP_EXPRESSIONS
 
@@ -482,6 +482,7 @@ def _json_extract_sql(self: BigQueryGenerator, expression: JSON_EXTRACT_TYPE) ->
     return sql
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class BigQueryGenerator(generator.Generator):
     TRY_SUPPORTED = False
     SUPPORTS_UESCAPE = False

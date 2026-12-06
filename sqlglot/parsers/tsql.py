@@ -10,7 +10,7 @@ from sqlglot.dialects.dialect import (
     build_date_delta,
     map_date_part,
 )
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.parser import build_coalesce
 from sqlglot.time import format_time
 from sqlglot.tokens import TokenType
@@ -320,6 +320,7 @@ def _build_datetrunc(args: list) -> exp.TimestampTrunc:
     return exp.TimestampTrunc(this=this, unit=unit)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class TSQLParser(parser.Parser):
     BARE_TABLE_HINTS = {
         "NOLOCK",

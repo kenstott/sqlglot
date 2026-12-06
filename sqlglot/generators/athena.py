@@ -6,6 +6,7 @@ from sqlglot import exp, generator
 from sqlglot.generators.hive import HiveGenerator
 from sqlglot.generators.presto import PrestoGenerator
 from sqlglot.generators.trino import TrinoGenerator
+from sqlglot.helper import mypyc_attr
 
 
 def _is_iceberg_table(properties: exp.Properties) -> bool:
@@ -104,6 +105,7 @@ def _generator_kwargs(
     return kwargs
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class _HiveGenerator(HiveGenerator):
     def alter_sql(self, expression: exp.Alter) -> str:
         if isinstance(expression, exp.Alter) and expression.kind == "TABLE":
@@ -114,6 +116,7 @@ class _HiveGenerator(HiveGenerator):
         return super().alter_sql(expression)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class AthenaTrinoGenerator(TrinoGenerator):
     SUPPORTS_EXECUTE_IMMEDIATE = False
     RESERVED_KEYWORDS = PrestoGenerator.RESERVED_KEYWORDS | {"current_schema"}
@@ -129,6 +132,7 @@ class AthenaTrinoGenerator(TrinoGenerator):
     }
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class AthenaGenerator(AthenaTrinoGenerator):
     SELECT_KINDS = ()
     SUPPORTS_DECODE_CASE = False

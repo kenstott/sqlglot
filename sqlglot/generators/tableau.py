@@ -3,8 +3,10 @@ from __future__ import annotations
 
 from sqlglot import exp, generator, transforms
 from sqlglot.dialects.dialect import rename_func, strposition_sql as _strposition_sql
+from sqlglot.helper import mypyc_attr
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class TableauGenerator(generator.Generator):
     SELECT_KINDS = ()
     TRY_SUPPORTED = False

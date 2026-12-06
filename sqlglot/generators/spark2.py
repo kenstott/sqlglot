@@ -13,6 +13,7 @@ from sqlglot.dialects.dialect import (
     weekstart_unit_to_str,
 )
 from sqlglot.generators.hive import HIVE_DATE_FORMAT, HiveGenerator, HIVE_TS_OR_DS_EXPRESSIONS
+from sqlglot.helper import mypyc_attr
 from sqlglot.transforms import (
     preprocess,
     remove_unique_constraints,
@@ -129,6 +130,7 @@ def temporary_storage_provider(expression: exp.Expr) -> exp.Expr:
     return expression
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class Spark2Generator(HiveGenerator):
     QUERY_HINTS = True
     NVL2_SUPPORTED = True

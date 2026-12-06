@@ -14,7 +14,7 @@ from sqlglot.dialects.dialect import (
     map_date_part,
     pivot_column_names,
 )
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.parser import IsPredicatePrecedence, binary_range_parser
 from sqlglot.tokens import TokenType
 from collections.abc import Collection
@@ -120,6 +120,7 @@ _parse_regexp_like = binary_range_parser(exp.RegexpLike)
 _parse_regexp_full_match = binary_range_parser(exp.RegexpFullMatch)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DuckDBParser(parser.Parser):
     EXTRACT_FUNCTIONS = dict.fromkeys(("DAYOFWEEK", "DOW", "WEEKDAY"), build_dayofweek_zero_based)
 

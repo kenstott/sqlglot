@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from sqlglot import exp
 from sqlglot.generators.trino import TrinoGenerator
+from sqlglot.helper import mypyc_attr
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DuneGenerator(TrinoGenerator):
     TRY_SUPPORTED = False
     SUPPORTS_UESCAPE = False

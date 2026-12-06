@@ -8,7 +8,7 @@ from sqlglot.dialects.dialect import (
     build_json_extract_path,
 )
 from sqlglot.dialects.mysql import MySQL
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.parsers.mysql import MySQLParser, _show_parser
 from sqlglot.parser import IsPredicatePrecedence
 from sqlglot.tokens import TokenType
@@ -21,6 +21,7 @@ def cast_to_time6(expression: exp.Expr | None, time_type: exp.DType = exp.DType.
     )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class SingleStoreParser(MySQLParser):
     UNARY_PARSERS = {
         **MySQLParser.UNARY_PARSERS,

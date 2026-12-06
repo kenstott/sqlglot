@@ -18,6 +18,7 @@ from sqlglot.dialects.dialect import (
 )
 from sqlglot.errors import UnsupportedError
 from sqlglot.generator import unsupported_args
+from sqlglot.helper import mypyc_attr
 from sqlglot.optimizer.scope import build_scope, find_in_scope
 from sqlglot.parsers.exasol import DATE_UNITS
 
@@ -265,6 +266,7 @@ def _group_by_all(expression: exp.Expr) -> exp.Expr:
     return expression
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class ExasolGenerator(generator.Generator):
     DATA_TYPE_SPECIFIERS_ALLOWED = True
     SELECT_KINDS = ()

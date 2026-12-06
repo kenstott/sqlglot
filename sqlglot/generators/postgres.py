@@ -42,7 +42,7 @@ from sqlglot.dialects.dialect import (
     week_unit_to_dow,
 )
 from sqlglot.generator import unsupported_args
-from sqlglot.helper import ensure_list, seq_get, to_int
+from sqlglot.helper import ensure_list, mypyc_attr, seq_get, to_int
 
 
 _REGEXP_FULL_MATCH_METACHARS = frozenset(r"\|*+?{}()[].^$%_")
@@ -293,6 +293,7 @@ def _left_right_sql(self: PostgresGenerator, expression: exp.Left | exp.Right) -
     return self.func(expression.sql_name(), expression.this, length)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class PostgresGenerator(generator.Generator):
     BARE_OPERATORS = {"<=>"}
     DAYOFWEEK_ZERO_BASED = True

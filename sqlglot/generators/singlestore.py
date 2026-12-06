@@ -19,12 +19,14 @@ from sqlglot.expressions import DataType
 from sqlglot import generator
 from sqlglot.generator import unsupported_args
 from sqlglot.generators.mysql import MySQLGenerator, date_add_sql
+from sqlglot.helper import mypyc_attr
 
 
 def _unicode_substitute(m: re.Match[str]) -> str:
     return chr(int(m.group(1), 16))
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class SingleStoreGenerator(MySQLGenerator):
     SUPPORTS_UESCAPE = False
     SUPPORTS_ALTER_COLUMN_NULLABILITY = False

@@ -3,8 +3,10 @@ from __future__ import annotations
 from sqlglot import exp
 from sqlglot.generator import Generator
 from sqlglot.generators.postgres import PostgresGenerator
+from sqlglot.helper import mypyc_attr
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class RisingWaveGenerator(PostgresGenerator):
     LOCKING_READS_SUPPORTED = False
     SUPPORTS_BETWEEN_FLAGS = False

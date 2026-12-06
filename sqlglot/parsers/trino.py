@@ -4,13 +4,14 @@ import re
 import typing as t
 
 from sqlglot import exp, parser
-from sqlglot.helper import ensure_list
+from sqlglot.helper import ensure_list, mypyc_attr
 from sqlglot.parsers.presto import PrestoParser, _build_approx_percentile
 from sqlglot.tokens import TokenType
 
 FRACTIONAL_SECONDS_RE = re.compile(r":\d+\.(\d+)")
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class TrinoParser(PrestoParser):
     STRING_AGG_DEFAULT_SEPARATOR = ""
     SUPPORTS_GROUP_BY_AUTO = True

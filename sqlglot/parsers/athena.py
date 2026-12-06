@@ -4,6 +4,7 @@ import typing as t
 
 from sqlglot import exp
 from sqlglot.errors import ErrorLevel
+from sqlglot.helper import mypyc_attr
 from sqlglot.parsers.trino import TrinoParser
 from sqlglot.tokens import TokenType, Token
 
@@ -13,6 +14,7 @@ if t.TYPE_CHECKING:
     from sqlglot.dialects.trino import Trino
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class AthenaTrinoParser(TrinoParser):
     SUPPORTS_GROUP_BY_AUTO = False
 
@@ -31,6 +33,7 @@ class AthenaTrinoParser(TrinoParser):
         return super()._parse_ddl_select()
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class AthenaParser(AthenaTrinoParser):
     def __init__(
         self,

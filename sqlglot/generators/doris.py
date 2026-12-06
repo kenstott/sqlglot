@@ -16,6 +16,7 @@ from sqlglot.dialects.dialect import (
     weekstart_unit_to_str,
 )
 from sqlglot.generators.mysql import MySQLGenerator
+from sqlglot.helper import mypyc_attr
 from sqlglot.optimizer.scope import find_in_scope
 
 
@@ -28,6 +29,7 @@ def _lag_lead_sql(self, expression: exp.Lag | exp.Lead) -> str:
     )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class DorisGenerator(MySQLGenerator):
     def match_sql(self, expression: exp.Match) -> str:
         kind = expression.text("kind")

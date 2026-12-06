@@ -12,7 +12,7 @@ from sqlglot.dialects.dialect import (
     build_json_extract_path,
     build_like,
 )
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.parser import IsPredicatePrecedence
 from sqlglot.tokens import Token, TokenType
 from builtins import type as Type
@@ -302,6 +302,7 @@ _AGG_FUNC_MAPPING: Mapping[str, tuple[str, str | None]] = {
 } | {f: (f, None) for f in _AGG_FUNCTIONS}
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class ClickHouseParser(parser.Parser):
     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.LOW
 

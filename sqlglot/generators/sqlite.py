@@ -17,6 +17,7 @@ from sqlglot.dialects.dialect import (
     strposition_sql,
 )
 from sqlglot.generator import unsupported_args
+from sqlglot.helper import mypyc_attr
 from sqlglot.optimizer.helpers import projection_has_aggregate
 from sqlglot.parsers.sqlite import SQLITE_NOW
 from sqlglot.tokens import TokenType
@@ -164,6 +165,7 @@ def _has_aggregate_projection(select: exp.Select) -> bool:
     )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class SQLiteGenerator(generator.Generator):
     SELECT_KINDS = ()
     TRY_SUPPORTED = False

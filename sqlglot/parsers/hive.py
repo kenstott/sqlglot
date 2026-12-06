@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from sqlglot import exp, parser
 from sqlglot.dialects.dialect import build_formatted_time, build_regexp_extract
-from sqlglot.helper import seq_get
+from sqlglot.helper import mypyc_attr, seq_get
 from sqlglot.parser import IsPredicatePrecedence
 from sqlglot.tokens import TokenType
 
@@ -51,6 +51,7 @@ def _build_date_add(args: list) -> exp.TsOrDsAdd:
     )
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class HiveParser(parser.Parser):
     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.EQUALITY
 

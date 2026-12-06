@@ -26,6 +26,7 @@ from sqlglot.dialects.dialect import (
     timestrtotime_sql,
 )
 from sqlglot.generator import unsupported_args
+from sqlglot.helper import mypyc_attr
 from collections import defaultdict
 
 
@@ -109,6 +110,7 @@ def _ts_or_ds_to_date_sql(self: MySQLGenerator, expression: exp.TsOrDsToDate) ->
     return _str_to_date_sql(self, expression) if time_format else self.func("DATE", expression.this)
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class MySQLGenerator(generator.Generator):
     DAYOFWEEK_NAME = "DAYOFWEEK"
     BYTE_STRING_FUNCTION = "UNHEX"

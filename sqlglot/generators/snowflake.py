@@ -28,7 +28,7 @@ from sqlglot.dialects.dialect import (
     var_map_sql,
 )
 from sqlglot.generator import unsupported_args
-from sqlglot.helper import find_new_name, flatten, seq_get
+from sqlglot.helper import find_new_name, flatten, mypyc_attr, seq_get
 from sqlglot.optimizer.scope import build_scope, find_all_in_scope
 from sqlglot.parsers.snowflake import (
     RANKING_WINDOW_FUNCTIONS_WITH_FRAME,
@@ -374,6 +374,7 @@ def _eliminate_dot_variant_lookup(expression: exp.Expr) -> exp.Expr:
     return expression
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class SnowflakeGenerator(generator.Generator):
     DAYOFWEEK_NAME = "DAYOFWEEK"
     DAYOFWEEK_ZERO_BASED = True

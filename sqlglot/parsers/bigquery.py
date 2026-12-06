@@ -10,7 +10,7 @@ from sqlglot.dialects.dialect import (
     build_formatted_time,
     regexp_capture_group_count,
 )
-from sqlglot.helper import seq_get, split_num_words
+from sqlglot.helper import mypyc_attr, seq_get, split_num_words
 from sqlglot.tokens import TokenType
 
 if t.TYPE_CHECKING:
@@ -188,6 +188,7 @@ def _split_qualified_name(name: str, min_num_words: int) -> list[str | None]:
 MAKE_INTERVAL_KWARGS = ["year", "month", "day", "hour", "minute", "second"]
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class BigQueryParser(parser.Parser):
     EXTRACT_FUNCTIONS = {"DAYOFWEEK": exp.DayOfWeek.from_arg_list}
 

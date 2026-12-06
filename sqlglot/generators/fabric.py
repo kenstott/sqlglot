@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from sqlglot import exp, transforms
 from sqlglot.generators.tsql import TSQLGenerator
+from sqlglot.helper import mypyc_attr
 from sqlglot.optimizer.scope import find_in_scope
 
 
@@ -46,6 +47,7 @@ def _add_default_precision_to_varchar(expression: exp.Expr) -> exp.Expr:
     return expression
 
 
+@mypyc_attr(allow_interpreted_subclasses=True)
 class FabricGenerator(TSQLGenerator):
     # Fabric-specific type mappings - override T-SQL types that aren't supported
     # Reference: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
